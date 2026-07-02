@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KING DULA FF SHOP</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f0f0f;
+  color: white;
+}
+
+header {
+  background: red;
+  padding: 15px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: #1c1c1c;
+  padding: 15px;
+  margin: 10px;
+  width: 250px;
+  border-radius: 10px;
+}
+
+button {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.admin-box {
+  text-align: center;
+  margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 KING DULA FREE FIRE SHOP 🔥</header>
+
+<div class="admin-box">
+  <input type="password" id="adminPass" placeholder="Admin Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="admin-box" id="addBox" style="display:none;">
+  <input id="name" placeholder="Account Name">
+  <input id="price" placeholder="Price">
+  <button onclick="addProduct()">Add</button>
+</div>
+
+<div class="container" id="shop"></div>
+
+<script>
+let isAdmin = false;
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function render(){
+  let shop = document.getElementById("shop");
+  shop.innerHTML = "";
+
+  products.forEach((p, i)=>{
+    shop.innerHTML += `
+      <div class="card">
+        <h3>${p.name}</h3>
+        <p>Price: Rs. ${p.price}</p>
+        <button onclick="buy()">Buy Now</button>
+        ${isAdmin ? `<button onclick="remove(${i})">Delete</button>` : ""}
+      </div>
+    `;
+  });
+}
+
+function addProduct(){
+  let name = document.getElementById("name").value;
+  let price = document.getElementById("price").value;
+
+  products.push({name, price});
+  localStorage.setItem("products", JSON.stringify(products));
+  render();
+}
+
+function remove(i){
+  products.splice(i,1);
+  localStorage.setItem("products", JSON.stringify(products));
+  render();
+}
+
+function buy(){
+  window.open("https://wa.me/94700000000?text=I want to buy Free Fire account");
+}
+
+function login(){
+  let pass = document.getElementById("adminPass").value;
+
+  if(pass === "KINGDULA123"){
+    isAdmin = true;
+    document.getElementById("addBox").style.display = "block";
+    alert("Admin Logged In");
+    render();
+  } else {
+    alert("Wrong Password");
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
